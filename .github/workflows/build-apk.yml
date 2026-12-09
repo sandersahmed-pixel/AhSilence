@@ -15,16 +15,24 @@ jobs:
           java-version: "21"
           distribution: "temurin"
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android 37 Platform
-        run: yes | sdkmanager "platforms;android-37"
-
-      - name: Fix gradle.properties and compileSdk
+      - name: Fix gradle.properties and force compatible dependencies
         run: |
           sed -i 's/truekotlin.experimental.tryK2=false/true\nkotlin.experimental.tryK2=false/g' gradle.properties
-          sed -i 's/compileSdk = "36"/compileSdk = "37"/g' gradle/libs.versions.toml
+          cat << 'EOF' >> build.gradle.kts
+          subprojects {
+              configurations.all {
+                  resolutionStrategy {
+                      force(
+                          "androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7",
+                          "androidx.lifecycle:lifecycle-viewmodel-compose-android:2.8.7",
+                          "androidx.lifecycle:lifecycle-runtime-compose:2.8.7",
+                          "androidx.lifecycle:lifecycle-runtime-ktx:2.8.7",
+                          "androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7"
+                      )
+                  }
+              }
+          }
+          EOF
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
