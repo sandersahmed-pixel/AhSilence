@@ -18,7 +18,7 @@ jobs:
       - name: Fix gradle.properties and compileSdk
         run: |
           sed -i 's/truekotlin.experimental.tryK2=false/true\nkotlin.experimental.tryK2=false/g' gradle.properties
-          find . -name "build.gradle*" -exec sed -i -E 's/compileSdk\s*=?\s*[0-9]+/compileSdk = 37/g' {} +
+          sed -i 's/compileSdk = "36"/compileSdk = "37"/g' gradle/libs.versions.toml
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
