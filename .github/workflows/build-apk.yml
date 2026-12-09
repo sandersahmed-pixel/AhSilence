@@ -6,6 +6,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx4g -Dkotlin.compiler.execution.strategy=in-process"
     steps:
       - uses: actions/checkout@v4
 
@@ -19,7 +21,7 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build Debug APK
-        run: ./gradlew assembleDebug -x checkDebugAarMetadata --no-daemon
+        run: ./gradlew assembleDebug -x checkDebugAarMetadata -Dkotlin.compiler.execution.strategy=in-process --no-daemon --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
