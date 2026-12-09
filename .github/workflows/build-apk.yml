@@ -15,10 +15,9 @@ jobs:
           java-version: "21"
           distribution: "temurin"
 
-      - name: Disable Kotlin K2 cleanly
+      - name: Force Kotlin 1.9 stable compiler
         run: |
-          sed -i '/kotlin.experimental.tryK2/d' gradle.properties || true
-          printf "\nkotlin.experimental.tryK2=false\n" >> gradle.properties
+          find . -name "build.gradle*" -type f -exec sed -i 's/kotlinOptions {/kotlinOptions {\n        languageVersion = "1.9"\n        apiVersion = "1.9"/g' {} +
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
@@ -31,8 +30,8 @@ jobs:
       - name: Print Exact Root Cause
         if: failure()
         run: |
-          echo "=== DEEPEST ROOT CAUSE ==="
-          grep -n -C 5 "Caused by:" build.log | tail -n 35
+          echo "=== EXACT ERROR ==="
+          grep -n -C 5 "Caused by:\|e: file://" build.log | head -n 45
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
