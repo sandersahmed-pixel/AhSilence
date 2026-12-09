@@ -15,6 +15,12 @@ jobs:
           java-version: "21"
           distribution: "temurin"
 
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android 37 Platform
+        run: yes | sdkmanager "platforms;android-37"
+
       - name: Fix gradle.properties and compileSdk
         run: |
           sed -i 's/truekotlin.experimental.tryK2=false/true\nkotlin.experimental.tryK2=false/g' gradle.properties
