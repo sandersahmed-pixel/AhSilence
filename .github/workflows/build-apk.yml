@@ -15,17 +15,13 @@ jobs:
           java-version: "21"
           distribution: "temurin"
 
-      - name: Force Kotlin 1.9 stable compiler
-        run: |
-          find . -name "build.gradle*" -type f -exec sed -i 's/kotlinOptions {/kotlinOptions {\n        languageVersion = "1.9"\n        apiVersion = "1.9"/g' {} +
-
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
       - name: Build Debug APK
         run: |
           set -o pipefail
-          ./gradlew assembleDebug -x checkDebugAarMetadata --no-daemon --stacktrace 2>&1 | tee build.log
+          ./gradlew assembleDebug --no-daemon --stacktrace 2>&1 | tee build.log
 
       - name: Print Exact Root Cause
         if: failure()
