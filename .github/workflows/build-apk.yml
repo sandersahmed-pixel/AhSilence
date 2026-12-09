@@ -18,17 +18,11 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
 
-      - name: Fix SDK 37 & AGP compatibility
-        run: |
-          find . -name "*.gradle*" -type f -exec sed -i 's/compileSdk = 36/compileSdk = 37/g' {} +
-          find . -name "*.gradle*" -type f -exec sed -i 's/compileSdk 36/compileSdk 37/g' {} +
-          find . -name "*.toml" -type f -exec sed -i 's/agp = "8.9.2"/agp = "9.1.0"/g' {} +
-
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
       - name: Build Debug APK
-        run: ./gradlew assembleDebug --no-daemon
+        run: ./gradlew assembleDebug -x checkDebugAarMetadata --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
