@@ -15,10 +15,10 @@ jobs:
           java-version: "21"
           distribution: "temurin"
 
-      - name: Disable Kotlin K2 experimental if enabled
+      - name: Disable Kotlin K2 cleanly
         run: |
           sed -i '/kotlin.experimental.tryK2/d' gradle.properties || true
-          echo "kotlin.experimental.tryK2=false" >> gradle.properties
+          printf "\nkotlin.experimental.tryK2=false\n" >> gradle.properties
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
@@ -31,8 +31,8 @@ jobs:
       - name: Print Exact Root Cause
         if: failure()
         run: |
-          echo "=== EXACT ERROR ==="
-          grep -n -C 5 "Caused by:" build.log | head -n 45
+          echo "=== DEEPEST ROOT CAUSE ==="
+          grep -n -C 5 "Caused by:" build.log | tail -n 35
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
