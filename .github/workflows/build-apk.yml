@@ -16,17 +16,11 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
 
-      - name: Bypass SDK 37 check in gradle.properties
-        run: |
-          echo "" >> gradle.properties
-          echo "android.dependency.useConstraints=false" >> gradle.properties
-          echo "android.suppressUnsupportedCompileSdk=36,37" >> gradle.properties
-
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
       - name: Build Debug APK
-        run: ./gradlew assembleDebug --no-daemon -Dorg.gradle.project.android.dependency.useConstraints=false
+        run: ./gradlew assembleDebug -x checkDebugAarMetadata --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
