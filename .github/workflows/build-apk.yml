@@ -19,14 +19,11 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build Debug APK
-        run: ./gradlew assembleDebug -x checkDebugAarMetadata --no-daemon --stacktrace 2>&1 | tee build.log
-
-      - name: Show Kotlin Error Details
-        if: failure()
-        run: grep -B 5 -A 15 "Internal compiler error\|Caused by:" build.log | head -n 40
+        run: ./gradlew assembleDebug -x checkDebugAarMetadata --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: "**/*.apk"
+          if-no-files-found: error
