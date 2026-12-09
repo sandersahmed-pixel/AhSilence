@@ -15,8 +15,11 @@ jobs:
           java-version: "21"
           distribution: "temurin"
 
-      - name: Fix gradle.properties typo
-        run: sed -i 's/truekotlin.experimental.tryK2=false/true\nkotlin.experimental.tryK2=false/g' gradle.properties
+      - name: Fix gradle.properties
+        run: |
+          sed -i 's/truekotlin.experimental.tryK2=false/true\nkotlin.experimental.tryK2=false/g' gradle.properties
+          echo "" >> gradle.properties
+          echo "android.experimental.skipAarMetadataCheck=true" >> gradle.properties
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
