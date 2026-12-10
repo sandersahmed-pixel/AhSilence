@@ -15,9 +15,10 @@ jobs:
           java-version: "21"
           distribution: "temurin"
 
-      - name: Fix gradle.properties and force compatible dependencies
+      - name: Fix gradle.properties, Kotlin version, and dependencies
         run: |
           sed -i 's/truekotlin.experimental.tryK2=false/true\nkotlin.experimental.tryK2=false/g' gradle.properties
+          sed -i 's/kotlin = "2.0.21"/kotlin = "2.2.20"/g' gradle/libs.versions.toml
           cat << 'EOF' >> build.gradle.kts
           subprojects {
               configurations.all {
